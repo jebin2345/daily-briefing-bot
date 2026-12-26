@@ -3,7 +3,7 @@ name: Morning Briefing
 on:
   schedule:
     - cron: "30 4 * * *"   # 10:00 AM IST = 04:30 UTC
-  workflow_dispatch:       # lets you run it manually right now
+  workflow_dispatch:
 
 jobs:
   send-briefing:
@@ -14,7 +14,7 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install requests
-      - run: python morning_briefing.py
+      - run: python -u morning_briefing.py
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
